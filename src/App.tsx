@@ -1,5 +1,58 @@
 import './App.css';
-import { Menu, ShieldAlert, FileText, LocateFixed, Network, Activity, ShieldCheck, Scale, AlertTriangle, GraduationCap, ClipboardCheck } from 'lucide-react';
+import {
+  Menu, ShieldAlert, FileText, LocateFixed, Network, Activity,
+  ShieldCheck, Scale, AlertTriangle, GraduationCap, ClipboardCheck,
+  Shield, Server, Search, Eye, Fingerprint, Lock,
+  Users, Building, Calendar, ShieldBan, Crosshair, UserCheck,
+  Globe, LineChart, Target, FileSearch, Map, Briefcase
+} from 'lucide-react';
+import { ServiceSection } from './ServiceSection';
+import type { Capability } from './ServiceSection';
+
+const cyberCapabilities: Capability[] = [
+  { title: "24/7 Security Operations Center (SOC)", icon: Server, iconColor: "primary" },
+  { title: "Advanced Threat Detection & Response", icon: Shield, iconColor: "secondary" },
+  { title: "Penetration Testing & Vulnerability Assessment", icon: Search, iconColor: "primary" },
+  { title: "Security Incident & Event Management (SIEM)", icon: Eye, iconColor: "secondary" },
+  { title: "Digital Forensics & Investigation", icon: Fingerprint, iconColor: "primary" },
+  { title: "Compliance & Risk Management", icon: Lock, iconColor: "secondary" }
+];
+
+const physicalCapabilities: Capability[] = [
+  { title: "Executive & VIP Protection", icon: Users, iconColor: "primary" },
+  { title: "Facility Security & Access Control", icon: Building, iconColor: "secondary" },
+  { title: "Event Security Management", icon: Calendar, iconColor: "primary" },
+  { title: "Tactical Response Teams", icon: ShieldBan, iconColor: "secondary" },
+  { title: "Security Risk Assessments", icon: Crosshair, iconColor: "primary" },
+  { title: "Armed & Unarmed Personnel", icon: UserCheck, iconColor: "secondary" }
+];
+
+const intelligenceCapabilities: Capability[] = [
+  { title: "Open Source Intelligence (OSINT)", icon: Globe, iconColor: "primary" },
+  { title: "Threat Intelligence Analysis", icon: LineChart, iconColor: "secondary" },
+  { title: "Competitive Intelligence", icon: Target, iconColor: "primary" },
+  { title: "Due Diligence Investigations", icon: FileSearch, iconColor: "secondary" },
+  { title: "Geopolitical Risk Assessment", icon: Map, iconColor: "primary" },
+  { title: "Strategic Planning Support", icon: Briefcase, iconColor: "secondary" }
+];
+
+const crisisCapabilities: Capability[] = [
+  { title: "Emergency Response Teams", icon: ShieldAlert, iconColor: "primary" },
+  { title: "Crisis Management Planning", icon: FileText, iconColor: "secondary" },
+  { title: "Evacuation & Extraction Services", icon: LocateFixed, iconColor: "primary" },
+  { title: "Incident Command Support", icon: Network, iconColor: "secondary" },
+  { title: "Business Continuity Planning", icon: Activity, iconColor: "primary" },
+  { title: "Post-Incident Analysis", icon: FileText, iconColor: "secondary" }
+];
+
+const consultingCapabilities: Capability[] = [
+  { title: "Security Program Development", icon: ShieldCheck, iconColor: "primary" },
+  { title: "Policy & Procedure Design", icon: FileText, iconColor: "secondary" },
+  { title: "Regulatory Compliance Consulting", icon: Scale, iconColor: "primary" },
+  { title: "Risk Assessment & Mitigation", icon: AlertTriangle, iconColor: "secondary" },
+  { title: "Security Training Programs", icon: GraduationCap, iconColor: "primary" },
+  { title: "Third-Party Security Audits", icon: ClipboardCheck, iconColor: "secondary" }
+];
 
 function App() {
   return (
@@ -42,19 +95,17 @@ function App() {
 
           <div className="relative z-10 max-w-4xl mx-auto text-center">
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
-              Crisis Response <br/>
+              APEX HERITAGE <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">
-                Rapid Emergency & Incident Management
+                SOLUTIONS
               </span>
             </h1>
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-brand-white">
+              Security Services
+            </h2>
             <p className="text-xl text-brand-text-muted mb-10 max-w-2xl mx-auto">
-              24/7 rapid deployment teams ready to respond to critical incidents, emergencies, and crisis situations worldwide.
+              Comprehensive security solutions backed by national security expertise and cutting edge technology
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="bg-brand-white text-brand-black px-8 py-4 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all w-full sm:w-auto">
-                Request Quote
-              </button>
-            </div>
           </div>
         </section>
 
@@ -69,144 +120,42 @@ function App() {
           </div>
         </section>
 
-        {/* Key Capabilities Section (Crisis Response) */}
-        <section className="py-24 px-6 max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Key Capabilities</h2>
-          </div>
+        <ServiceSection
+          title="Cybersecurity"
+          subtitle="Advanced Digital Threat Protection"
+          description="Protect your digital assets with enterprise grade cybersecurity solutions. Our team of experts provides comprehensive threat detection, incident response, and vulnerability management."
+          capabilities={cyberCapabilities}
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Card 1 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6">
-                <ShieldAlert className="text-brand-primary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Emergency Response Teams</h3>
-            </div>
+        <ServiceSection
+          title="Physical Security"
+          subtitle="Comprehensive Personnel & Asset Protection"
+          description="Deploy highly trained security professionals for executive protection, facility security, and tactical response in high risk environments."
+          capabilities={physicalCapabilities}
+          isDarkerBackground={true}
+        />
 
-            {/* Card 2 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-secondary/20 rounded-xl flex items-center justify-center mb-6">
-                <FileText className="text-brand-secondary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Crisis Management Planning</h3>
-            </div>
+        <ServiceSection
+          title="Intelligence Services"
+          subtitle="Strategic Intelligence & Analysis"
+          description="Leverage our military intelligence background for comprehensive threat analysis, strategic planning, and informed decision-making."
+          capabilities={intelligenceCapabilities}
+        />
 
-            {/* Card 3 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6">
-                <LocateFixed className="text-brand-primary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Evacuation & Extraction Services</h3>
-            </div>
+        <ServiceSection
+          title="Crisis Response"
+          subtitle="Rapid Emergency & Incident Management"
+          description="24/7 rapid deployment teams ready to respond to critical incidents, emergencies, and crisis situations worldwide."
+          capabilities={crisisCapabilities}
+          isDarkerBackground={true}
+        />
 
-            {/* Card 4 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-secondary/20 rounded-xl flex items-center justify-center mb-6">
-                <Network className="text-brand-secondary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Incident Command Support</h3>
-            </div>
-
-            {/* Card 5 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6">
-                <Activity className="text-brand-primary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Business Continuity Planning</h3>
-            </div>
-
-            {/* Card 6 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-secondary/20 rounded-xl flex items-center justify-center mb-6">
-                <FileText className="text-brand-secondary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Post-Incident Analysis</h3>
-            </div>
-          </div>
-        </section>
-
-        {/* Security Consulting Section */}
-        <section className="py-24 px-6 bg-brand-gray/10 relative overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            {/* Abstract Background Gradient Graphic for second section */}
-            <div className="absolute top-0 right-0 w-[600px] h-[300px] bg-gradient-to-l from-brand-secondary/10 to-transparent blur-[80px] rounded-full mix-blend-screen translate-x-1/2 -translate-y-1/2"></div>
-          </div>
-
-          <div className="relative z-10 max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-              Security Consulting <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-secondary to-brand-primary">
-                Expert Security Strategy & Planning
-              </span>
-            </h2>
-            <p className="text-xl text-brand-text-muted mb-10 max-w-2xl mx-auto">
-              Comprehensive security assessments and strategic planning to enhance your organization's security posture and resilience.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="bg-brand-white text-brand-black px-8 py-4 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all w-full sm:w-auto">
-                Request Quote
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Key Capabilities Section (Security Consulting) */}
-        <section className="py-24 px-6 max-w-7xl mx-auto border-t border-white/10">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Key Capabilities</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Card 1 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6">
-                <ShieldCheck className="text-brand-primary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Security Program Development</h3>
-            </div>
-
-            {/* Card 2 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-secondary/20 rounded-xl flex items-center justify-center mb-6">
-                <FileText className="text-brand-secondary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Policy & Procedure Design</h3>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6">
-                <Scale className="text-brand-primary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Regulatory Compliance Consulting</h3>
-            </div>
-
-            {/* Card 4 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-secondary/20 rounded-xl flex items-center justify-center mb-6">
-                <AlertTriangle className="text-brand-secondary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Risk Assessment & Mitigation</h3>
-            </div>
-
-            {/* Card 5 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center mb-6">
-                <GraduationCap className="text-brand-primary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Security Training Programs</h3>
-            </div>
-
-            {/* Card 6 */}
-            <div className="bg-brand-gray/30 border border-white/10 rounded-2xl p-8 hover:bg-brand-gray/50 transition-colors">
-              <div className="w-12 h-12 bg-brand-secondary/20 rounded-xl flex items-center justify-center mb-6">
-                <ClipboardCheck className="text-brand-secondary w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Third-Party Security Audits</h3>
-            </div>
-          </div>
-        </section>
+        <ServiceSection
+          title="Security Consulting"
+          subtitle="Expert Security Strategy & Planning"
+          description="Comprehensive security assessments and strategic planning to enhance your organization's security posture and resilience."
+          capabilities={consultingCapabilities}
+        />
 
         {/* Bottom CTA Section */}
         <section className="py-24 px-6 relative overflow-hidden bg-brand-black">
@@ -228,8 +177,74 @@ function App() {
         </section>
       </main>
 
-      <footer className="py-8 text-center text-brand-text-muted text-sm border-t border-white/10">
-        © {new Date().getFullYear()} Apex Heritage Solutions. All rights reserved.
+      <footer className="bg-brand-gray/10 border-t border-white/10 pt-20 pb-10 px-6 mt-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+            {/* Column 1: Brand */}
+            <div className="space-y-6">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-gradient-to-br from-brand-primary to-brand-secondary rounded-lg"></div>
+                <span className="font-bold text-xl tracking-tight leading-tight">
+                  APEX HERITAGE<br/>SOLUTIONS
+                </span>
+              </div>
+              <p className="text-brand-text-muted">
+                Global Security. Unmatched Expertise. Total Protection.
+              </p>
+            </div>
+
+            {/* Column 2: Quick Links */}
+            <div>
+              <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
+              <ul className="space-y-4 text-brand-text-muted">
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Home</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Services</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Portfolio</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Global Operations</a></li>
+              </ul>
+            </div>
+
+            {/* Column 3: Services */}
+            <div>
+              <h4 className="text-lg font-semibold mb-6">Services</h4>
+              <ul className="space-y-4 text-brand-text-muted">
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Cybersecurity</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Physical Security</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Intelligence</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Consulting</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Crisis Response</a></li>
+              </ul>
+            </div>
+
+            {/* Column 4: Contact */}
+            <div>
+              <h4 className="text-lg font-semibold mb-6">Contact</h4>
+              <ul className="space-y-4 text-brand-text-muted">
+                <li><a href="mailto:Support@theapexheritage.com" className="hover:text-brand-primary transition-colors">Support@theapexheritage.com</a></li>
+                <li><a href="tel:2023434453" className="hover:text-brand-primary transition-colors">202 343 4453</a></li>
+                <li className="pt-4 border-t border-white/10">
+                  <span className="block font-semibold text-brand-white mb-1">Global Headquarters</span>
+                  Washington, D.C., USA
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          {/* Footer Bottom */}
+          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 text-sm text-brand-text-muted">
+            <p className="mb-4 md:mb-0">
+              © 2026 APEX HERITAGE SOLUTIONS. All rights reserved.
+            </p>
+            <div className="flex space-x-6">
+              <a href="#" className="hover:text-brand-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-brand-white transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-brand-white transition-colors">Compliance</a>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
