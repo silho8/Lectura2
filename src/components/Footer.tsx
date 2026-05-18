@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export const Footer = () => {
   return (
-    <footer className="bg-brand-gray/10 border-t border-white/10 pt-20 pb-10 px-6 mt-12">
+    <footer id="contact" className="bg-brand-gray/10 border-t border-white/10 pt-20 pb-10 px-6 mt-12 scroll-mt-24">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
 
@@ -27,7 +27,7 @@ export const Footer = () => {
               <li><Link to="/about" className="hover:text-brand-primary transition-colors">About Us</Link></li>
               <li><Link to="/services" className="hover:text-brand-primary transition-colors">Services</Link></li>
               <li><Link to="/portfolio" className="hover:text-brand-primary transition-colors">Portfolio</Link></li>
-              <li><Link to="#" className="hover:text-brand-primary transition-colors">Global Operations</Link></li>
+              <li><Link to="/global-operations" className="hover:text-brand-primary transition-colors">Global Operations</Link></li>
             </ul>
           </div>
 

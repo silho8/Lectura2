@@ -14,8 +14,8 @@ export const Navbar = () => {
         <Link to="/about" className="hover:text-brand-primary transition-colors">About</Link>
         <Link to="/services" className="hover:text-brand-primary transition-colors">Services</Link>
         <Link to="/portfolio" className="hover:text-brand-primary transition-colors">Portfolio</Link>
-        <Link to="#" className="hover:text-brand-primary transition-colors">Global Operations</Link>
-        <Link to="#" className="hover:text-brand-primary transition-colors">Contact</Link>
+        <Link to="/global-operations" className="hover:text-brand-primary transition-colors">Global Operations</Link>
+        <a href="#contact" className="hover:text-brand-primary transition-colors">Contact</a>
       </div>
 
       <div className="hidden md:block">
